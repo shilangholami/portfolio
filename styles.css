@@ -2079,3 +2079,130 @@ html[lang="fa"] .intro-band p em {
   font-family: inherit;
   font-weight: 700;
 }
+
+
+/* VERSION 34 — flush artwork panels.
+   The three desktop backdrop files are now edge-to-edge artwork canvases,
+   not framed poster mockups. Reset inherited poster/frame styling explicitly. */
+.project-dialog .dialog-art.dialog-art-designed {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-clip: border-box !important;
+}
+
+.project-dialog .dialog-art.dialog-art-designed > .dialog-cover-image.is-designed {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  object-fit: cover !important;
+  object-position: left center !important;
+}
+
+/* Phone layout guard: override legacy dialog widths/margins left by older layouts. */
+@media (max-width: 760px) {
+  dialog.project-dialog[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .project-dialog .dialog-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .project-dialog .dialog-art.dialog-art-designed {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+
+  .project-dialog .dialog-art.dialog-art-designed > .dialog-cover-image.is-designed {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .project-dialog .dialog-content {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .project-dialog .dialog-close {
+    position: fixed !important;
+    z-index: 30 !important;
+    top: max(12px, env(safe-area-inset-top)) !important;
+    right: max(14px, env(safe-area-inset-right)) !important;
+  }
+}
