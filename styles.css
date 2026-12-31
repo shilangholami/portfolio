@@ -2206,3 +2206,52 @@ html[lang="fa"] .intro-band p em {
     right: max(14px, env(safe-area-inset-right)) !important;
   }
 }
+
+
+/* VERSION 35 — mobile project details use one continuous scroll surface.
+   The cover now travels upward with the project text; desktop remains unchanged. */
+@media (max-width: 760px) {
+  dialog.project-dialog[open] {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(112,70,111,.35) transparent;
+  }
+
+  .project-dialog .dialog-inner {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .project-dialog .dialog-art,
+  .project-dialog .dialog-art.dialog-art-designed {
+    position: relative !important;
+    top: auto !important;
+    align-self: stretch !important;
+    flex: 0 0 auto !important;
+    overflow: hidden !important;
+  }
+
+  .project-dialog .dialog-content {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+    -webkit-overflow-scrolling: auto !important;
+    touch-action: pan-y !important;
+    padding-bottom: calc(42px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .project-dialog .dialog-close {
+    position: fixed !important;
+    z-index: 30 !important;
+  }
+}

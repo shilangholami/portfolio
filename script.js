@@ -402,6 +402,8 @@ function openProject(id){
   if(projectArtAnimation){projectArtAnimation.cancel();projectArtAnimation=null;}
   projectDialog.showModal();
   const dialogSheet=projectDialog.querySelector('.dialog-content');
+  // Mobile detail view now scrolls as one continuous document, including its cover.
+  projectDialog.scrollTop=0;
   dialogSheet.scrollTop=0;
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobileProjectView=window.matchMedia('(max-width:760px)').matches;
